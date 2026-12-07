@@ -17,6 +17,7 @@ export type ContainerFormat =
   | 'wv'
   | 'mpc'
   | 'asf'
+  | 'matroska'
   | 'unknown';
 
 /** Detect containers with bounded reads, without closing or borrowing the source tokenizer. */
@@ -53,10 +54,10 @@ export async function detectFormat(source: ByteSource): Promise<ContainerFormat>
         return 'mp3';
       case 'adts':
         return 'aac';
-      case 'riff':
-        return 'wav';
       case 'apev2':
         return 'ape';
+      case 'riff':
+        return 'wav';
       case 'wavpack':
         return 'wv';
       case 'musepack':
@@ -65,6 +66,7 @@ export async function detectFormat(source: ByteSource): Promise<ContainerFormat>
       case 'flac':
       case 'ogg':
       case 'asf':
+      case 'matroska':
         return parserType;
       default:
         return hasId3 ? 'id3' : 'unknown';

@@ -286,7 +286,7 @@ export interface WriteOptions {
  */
 export interface WriteResult {
   /** Container format that was written. */
-  format: 'flac' | 'mp3' | 'aac' | 'wav' | 'mp4' | 'ogg' | 'ape' | 'wv' | 'mpc' | 'asf';
+  format: 'flac' | 'mp3' | 'aac' | 'wav' | 'mp4' | 'ogg' | 'ape' | 'wv' | 'mpc' | 'asf' | 'matroska';
   /** Bytes written (or planned for a dry run). Zero when the planned output matches the file. */
   bytesWritten: number;
   /** Padding bytes in the resulting metadata section. */

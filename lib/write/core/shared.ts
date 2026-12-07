@@ -52,6 +52,10 @@ export async function buildUpdate(
       const { buildOggUpdate } = await import('../ogg/ogg.js');
       return { format, ...(await buildOggUpdate(source, patch, options)), stageToFile: true };
     }
+    case 'matroska': {
+      const { buildMatroskaUpdate } = await import('../matroska/matroska.js');
+      return await buildMatroskaUpdate(source, patch, options);
+    }
   }
   if (format === 'flac' && options.replaceId3) {
     throw new UnsupportedFeatureError('replaceId3 is only supported for MP3, ADTS AAC and WAV');
@@ -106,7 +110,7 @@ export function assertPatch(patch: TagPatch): void {
 export function assertSupported(format: ContainerFormat): asserts format is Exclude<ContainerFormat, 'unknown'> {
   if (format === 'unknown') {
     throw new UnsupportedFormatError(
-      'Unsupported audio format; supported formats are FLAC, Ogg Vorbis/Opus, WAV, WMA/ASF, MP4, MP3, ADTS AAC (ID3v2.4), Monkey’s Audio, WavPack and Musepack (APEv2)'
+      'Unsupported audio format; supported formats are FLAC, Ogg Vorbis/Opus, WAV, WMA/ASF, MP4, MP3, ADTS AAC (ID3v2.4), Matroska/WebM, Monkey’s Audio, WavPack and Musepack (APEv2)'
     );
   }
 }

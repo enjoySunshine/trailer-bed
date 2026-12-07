@@ -10,6 +10,7 @@ const formatWriters = [
   'write/asf/asf.ts',
   'write/flac/flac.ts',
   'write/id3v2/id3v2.ts',
+  'write/matroska/matroska.ts',
   'write/mp4/mp4.ts',
   'write/ogg/ogg.ts',
   'write/wav/wav.ts'

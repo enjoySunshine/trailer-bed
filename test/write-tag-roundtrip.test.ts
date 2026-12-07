@@ -366,7 +366,8 @@ const picardArtistKeys = {
   ape: ['Artist', 'ARTISTS', 'Album Artist', 'ALBUMARTISTS'],
   wv: ['Artist', 'ARTISTS', 'Album Artist', 'ALBUMARTISTS'],
   mpc: ['Artist', 'ARTISTS', 'Album Artist', 'ALBUMARTISTS'],
-  asf: ['Author', 'WM/ARTISTS', 'WM/AlbumArtist', 'WM/ALBUMARTISTS']
+  asf: ['Author', 'WM/ARTISTS', 'WM/AlbumArtist', 'WM/ALBUMARTISTS'],
+  matroska: ['track:ARTIST', 'track:ARTISTS', 'track:ALBUM_ARTIST', 'track:ALBUMARTISTS']
 } satisfies Record<Format, readonly string[]>;
 const artistFields = ['artist', 'artists', 'albumArtist', 'albumArtists'] as const;
 const artistCredits = {

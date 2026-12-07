@@ -43,7 +43,7 @@ const media: [ParserType, Uint8Array, ContainerFormat][] = [
   ['dsdiff', bytes('FRM8\0\0\0\0\0\0\0\0DSD '), 'unknown'],
   ['caf', bytes('caff'), 'unknown'],
   ['asf', hex('30 26 b2 75 8e 66 cf 11 a6 d9 00 aa 00 62 ce 6c'), 'asf'],
-  ['matroska', hex('1a 45 df a3'), 'unknown'],
+  ['matroska', hex('1a 45 df a3'), 'matroska'],
   ['mp4', ftyp('M4A '), 'mp4'],
   ['mp4', ftyp('isom'), 'mp4'],
   ['mp4', bytes('\0\0\0\x08moov'), 'mp4'],
